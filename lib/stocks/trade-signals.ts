@@ -59,7 +59,7 @@ export async function recentEarnings(symbol: StockTradeSymbol): Promise<Earnings
   const cik = STOCK_CIK[symbol];
   if (!cik) return [];
   const response = await fetch(`https://data.sec.gov/submissions/CIK${String(cik).padStart(10, '0')}.json`, {
-    headers: { 'User-Agent': process.env.SEC_USER_AGENT || 'Tideframe Research (https://hl-webhook-trader.vercel.app)', Accept: 'application/json' },
+    headers: { 'User-Agent': process.env.SEC_USER_AGENT || 'Tideframe Research (https://tideframe-production.up.railway.app)', Accept: 'application/json' },
     next: { revalidate: 60 },
     signal: AbortSignal.timeout(5000),
   });

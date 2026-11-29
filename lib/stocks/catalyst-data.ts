@@ -5,7 +5,7 @@ import { freshStockAsk, previousStockSession, stockMarketClock, stockSessionMinu
 
 const DAY = 86_400_000;
 const MINUTE = 60_000;
-const secHeaders = { 'User-Agent': process.env.SEC_USER_AGENT || 'Tideframe Research (https://hl-webhook-trader.vercel.app)', Accept: 'application/json' };
+const secHeaders = { 'User-Agent': process.env.SEC_USER_AGENT || 'Tideframe Research (https://tideframe-production.up.railway.app)', Accept: 'application/json' };
 type SecRecent = { form: string[]; items: string[]; acceptanceDateTime: string[]; accessionNumber: string[]; primaryDocDescription?: string[] };
 
 export function openingCatalysts(recent: SecRecent, market: CatalystMarket, first: number, cutoff: number) {

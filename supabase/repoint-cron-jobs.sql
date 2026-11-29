@@ -10,7 +10,7 @@
 DO $$
 DECLARE
   old_url text := 'https://hl-webhook-trader.vercel.app';
-  new_url text := 'https://YOUR-APP.up.railway.app';
+  new_url text := 'https://YOUR-APP.up.railway.app';  -- e.g. https://tideframe-production.up.railway.app
   job record;
   moved int := 0;
 BEGIN
