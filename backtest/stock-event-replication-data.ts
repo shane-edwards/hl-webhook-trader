@@ -12,7 +12,7 @@ export const REPLICATION_DIR = join(process.cwd(), 'backtest', 'data', 'intraday
 const day = 86_400_000;
 
 async function sec<T>(url: string): Promise<T> {
-  const response = await fetch(url, { headers: { 'User-Agent': process.env.SEC_USER_AGENT ?? 'Tideframe Research (https://hl-webhook-trader.vercel.app)', Accept: 'application/json' }, signal: AbortSignal.timeout(10_000) });
+  const response = await fetch(url, { headers: { 'User-Agent': process.env.SEC_USER_AGENT ?? 'Tideframe Research (https://tideframe-production.up.railway.app)', Accept: 'application/json' }, signal: AbortSignal.timeout(10_000) });
   if (!response.ok) throw new Error(`SEC returned ${response.status}`);
   return response.json();
 }

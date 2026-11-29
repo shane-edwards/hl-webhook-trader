@@ -14,7 +14,7 @@ async function main() {
   mkdirSync(EVENTS_DIR, { recursive: true });
   for (const [symbol, cik] of Object.entries(EVENT_ISSUERS)) {
     const response = await fetch(`https://data.sec.gov/submissions/CIK${String(cik).padStart(10, '0')}.json`, {
-      headers: { 'User-Agent': process.env.SEC_USER_AGENT ?? 'Tideframe Research (https://hl-webhook-trader.vercel.app)', Accept: 'application/json' },
+      headers: { 'User-Agent': process.env.SEC_USER_AGENT ?? 'Tideframe Research (https://tideframe-production.up.railway.app)', Accept: 'application/json' },
       signal: AbortSignal.timeout(10_000),
     });
     if (!response.ok) throw new Error(`SEC returned ${response.status} for ${symbol}`);

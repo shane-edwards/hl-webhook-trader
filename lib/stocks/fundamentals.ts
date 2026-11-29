@@ -41,7 +41,7 @@ export function annualFundamentals(facts: Facts, price: number, asOf: string) {
 
 const fetchFacts = unstable_cache(async (id: number) => {
   const r = await fetch(`https://data.sec.gov/api/xbrl/companyfacts/CIK${String(id).padStart(10, '0')}.json`, {
-    headers: { 'User-Agent': process.env.SEC_USER_AGENT || 'Tideframe Research (https://hl-webhook-trader.vercel.app)', Accept: 'application/json' },
+    headers: { 'User-Agent': process.env.SEC_USER_AGENT || 'Tideframe Research (https://tideframe-production.up.railway.app)', Accept: 'application/json' },
     signal: AbortSignal.timeout(4000),
   });
   if (!r.ok) throw new Error(`SEC returned ${r.status}`);

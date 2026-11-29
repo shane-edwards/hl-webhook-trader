@@ -123,7 +123,7 @@ async function stockHistory(db: Db, user: string, pair: SearchPair, now: number)
   async function epsFacts(cik: number): Promise<EpsFact[]> {
     const id = String(cik).padStart(10,'0');
     const res = await fetch(`https://data.sec.gov/api/xbrl/companyconcept/CIK${id}/us-gaap/EarningsPerShareDiluted.json`, {
-      headers: { 'User-Agent': process.env.SEC_USER_AGENT || 'Tideframe Research (https://hl-webhook-trader.vercel.app)' },
+      headers: { 'User-Agent': process.env.SEC_USER_AGENT || 'Tideframe Research (https://tideframe-production.up.railway.app)' },
       next: { revalidate: 86400 }, signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return [];
