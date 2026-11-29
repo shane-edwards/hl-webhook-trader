@@ -5,6 +5,12 @@ Written 2026-11-22 as a handoff for a new working session. Read the "State of th
 
 ## State of the platform
 
+**Hosting change, 2026-11-29.** Vercel paused the whole team on 2026-11-28 (Hobby fair-use limit on
+function CPU, lifting 2026-12-28): the scheduled jobs made about 5,700 calls a day once they were
+switched on. The app is moving to Railway; steps are in the README under "Deploy", and
+`supabase/repoint-cron-jobs.sql` points the Supabase jobs at the new address. Until that is done the
+jobs still call the Vercel address and get a 402. Mentions of Vercel below describe the old setup.
+
 Live at `https://hl-webhook-trader.vercel.app`. Vercel deploys `master` automatically; every pull
 request gets a preview build. The production database is Supabase project `Trading`
 (ref `famqzrvaivcwjwxohgev`, Tokyo), with migrations `001` to `006` applied.

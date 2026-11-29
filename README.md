@@ -58,7 +58,7 @@ Open **Tools and settings → eToro connections** and connect the key pair for t
 - **Hyperliquid API** (EIP-712 signed perp trading)
 - **Tailwind CSS** + Radix UI
 - **Recharts** (performance charts)
-- **Vercel** (deployment)
+- **Any Node host** (deployment; Railway steps below)
 
 ---
 
@@ -119,7 +119,7 @@ In Supabase Dashboard → **Authentication** → **Users** → **Add user**
 ### 7. TradingView Setup
 
 In your TradingView alert:
-- **Webhook URL**: `https://your-app.vercel.app/api/webhook`
+- **Webhook URL**: `https://your-app.example.com/api/webhook`
 - **Message**:
 
 ```json
@@ -147,13 +147,28 @@ Rules the webhook enforces:
 - Orders that do not fill are reported as errors, never recorded as fills.
 - The secret is never written to logs or trade records.
 
-### 8. Deploy to Vercel
+### 8. Deploy
 
-```bash
-npx vercel
-```
+The app is a standard Next.js server: `npm run build`, then `npm start`. It listens on `PORT` and has no host-specific code, so any host that runs Node 22 or newer works. Supabase does all the scheduling by calling the app over HTTPS.
 
-Add all environment variables from `.env.local` to your Vercel project settings.
+Use a host that bills for a running server, not per request. The scheduled jobs call the app several thousand times a day, which exhausts a free serverless allowance (Vercel Hobby, for example) within a week.
+
+**Railway**
+
+1. New Project → Deploy from GitHub repo → choose this repository and the `master` branch. Railway detects Next.js; no config file is needed.
+2. Pick the region nearest your Supabase project.
+3. Under Variables, add every variable you use from `.env.example`. The `NEXT_PUBLIC_*` values are compiled in at build time, so the app must rebuild after they change (Railway redeploys on a variable change).
+4. Under Settings → Networking, generate a domain. Set `NEXT_PUBLIC_APP_URL` to it.
+5. Leave the healthcheck path empty, or use `/login`. `/api/health` answers 503 until the scheduled jobs have run, so it would fail the first deploy.
+
+**After the first deploy, or after moving hosts**
+
+1. In Supabase → Authentication → URL Configuration, set the Site URL to the new address.
+2. Point the scheduled jobs at the new address: set `new_url` in [`supabase/repoint-cron-jobs.sql`](supabase/repoint-cron-jobs.sql) and run it in the Supabase SQL editor. On a first install there is nothing to repoint; configure `hl-autopilot` as described in migration 004.
+3. Update the webhook URL in each TradingView alert.
+4. Open `/api/health` after ten minutes. Every check should read `ok`.
+
+Keep the same `ENCRYPTION_KEY` when moving hosts. Saved wallet keys and broker connections are encrypted with it; with a different key they cannot be read, and each one has to be connected again in Settings.
 
 ---
 
@@ -181,7 +196,7 @@ The autopilot looks at each market you list, on completed hourly candles, and tr
 
 **To run it:**
 1. Complete the database setup through migration 022, including the scheduler configuration after 004.
-2. Set `CRON_SECRET` in Vercel.
+2. Set `CRON_SECRET` on the app's host.
 3. Verify that the Supabase job `hl-autopilot` calls `/api/cron/autopilot` every five minutes.
 4. Open **Autopilot**, choose markets and strategies, and switch it on. Leave it on Paper until its record matches the backtest.
 
